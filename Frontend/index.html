@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GroupShare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="ung-dung" id="ung_dung"></div>
+<div class="modal-nen" id="modal_tao" onclick="if(event.target===this) yeu_cau_dong_modal_tao(event)">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2>Tạo nội dung mới</h2><p>Người nhận mặc định là toàn nhóm.</p></div>
+      <button type="button" class="nut-phu" onclick="yeu_cau_dong_modal_tao(event)">Đóng</button>
+    </div>
+    <div class="form" id="form_tao"></div>
+    <div class="foot">
+      <button type="button" class="nut-phu" onclick="yeu_cau_dong_modal_tao(event)">Hủy</button>
+      <button type="button" class="nut-chinh" onclick="luu_noi_dung_moi()">Đăng</button>
+    </div>
+  </div>
+</div>
+<div class="modal-nen" id="modal_nhom" onclick="if(event.target===this) dong_modal_tao_nhom()">
+  <div class="modal">
+    <div class="modal-head">
+      <div><h2>Tạo nhóm mới</h2><p>Thiết lập nhanh không gian làm việc cho tài khoản này.</p></div>
+      <button type="button" class="nut-phu" onclick="dong_modal_tao_nhom()">Đóng</button>
+    </div>
+    <div class="form" id="form_tao_nhom"></div>
+    <div class="foot">
+      <button type="button" class="nut-phu" onclick="dong_modal_tao_nhom()">Hủy</button>
+      <button type="button" class="nut-chinh" onclick="luu_nhom_moi()">Tạo nhóm</button>
+    </div>
+  </div>
+</div>
+<div class="drawer-back" id="drawer_back" onclick="dong_drawer()"></div>
+<div class="drawer" id="drawer"></div>
+<div class="xem-anh-modal" id="xem_anh_modal" onclick="dong_xem_anh()">
+  <div class="xem-anh-card" onclick="event.stopPropagation()">
+    <div class="xem-anh-top"><button type="button" class="nut-phu" onclick="dong_xem_anh()">✕ Đóng</button></div>
+    <img id="xem_anh_img" alt="Xem ảnh" />
+  </div>
+</div>
+<div class="toast-wrap" id="toast_wrap"></div>
+
+<script src="js/01_cau_hinh_trang_thai.js"></script>
+<script src="js/01a_phien_cache.js"></script>
+<script src="js/01d_token_action.js"></script>
+<script src="js/01b_api_client.js"></script>
+<script src="js/01c_helper_chung.js"></script>
+<script src="js/02a_task_hien_thi.js"></script>
+<script src="js/02b_task_modal_nop_su_co.js"></script>
+<script src="js/02c_task_giao_lai.js"></script>
+<script src="js/02e_api_task_cap_nhat.js"></script>
+<script src="js/02f_dom_task_cap_nhat.js"></script>
+<script src="js/02d_task_cap_nhat.js"></script>
+<script src="js/02_task.js"></script>
+<script src="js/06a_api_bai_viet_binh_luan.js"></script>
+<script src="js/06b_state_bai_viet_binh_luan.js"></script>
+<script src="js/03a_thong_ke_render.js"></script>
+<script src="js/03b_luot_xem_api.js"></script>
+<script src="js/03c_luot_xem_action.js"></script>
+<script src="js/03d_luot_xem_render.js"></script>
+<script src="js/03e_reply_binh_luan_action.js"></script>
+<script src="js/03f_nguoi_nhan_helper.js"></script>
+<script src="js/03_tuong_tac_thong_ke.js"></script>
+<script src="js/04g_api_du_lieu.js"></script>
+<script src="js/04h_state_du_lieu.js"></script>
+<script src="js/04a_tai_du_lieu.js"></script>
+<script src="js/04i_realtime_stream.js"></script>
+<script src="js/04j_dom_dong_bo.js"></script>
+<script src="js/04b_realtime_dong_bo.js"></script>
+<script src="js/04d_api_xac_thuc.js"></script>
+<script src="js/04e_state_xac_thuc.js"></script>
+<script src="js/04f_dom_tai_khoan.js"></script>
+<script src="js/04c_tai_khoan_xac_thuc.js"></script>
+<script src="js/04_du_lieu_va_tai_khoan.js"></script>
+<script src="js/05f_api_nhom.js"></script>
+<script src="js/05g_state_nhom.js"></script>
+<script src="js/05h_render_modal_nhom.js"></script>
+<script src="js/05a_modal_nhom.js"></script>
+<script src="js/05b_rich_text_editor.js"></script>
+<script src="js/05c_dinh_kem_file.js"></script>
+<script src="js/05d_preview_tep.js"></script>
+<script src="js/05e_menu_tam_va_nguoi_nhan.js"></script>
+<script src="js/05_modal_editor_file.js"></script>
+<script src="js/06c_render_form_tao.js"></script>
+<script src="js/06_form_bai_viet.js"></script>
+<script src="js/07a_api_nhom_loi_moi.js"></script>
+<script src="js/07b_action_thong_bao.js"></script>
+<script src="js/07c_action_loi_moi_thanh_vien.js"></script>
+<script src="js/07d_render_tim_nguoi_moi.js"></script>
+<script src="js/07e_action_tim_nguoi_moi.js"></script>
+<script src="js/07_nhom_loi_moi.js"></script>
+<script src="js/08a_loc_feed.js"></script>
+<script src="js/08b_loc_binh_luan.js"></script>
+<script src="js/08f_api_drawer.js"></script>
+<script src="js/08g_du_lieu_drawer.js"></script>
+<script src="js/08c_drawer_mo_dong.js"></script>
+<script src="js/08d_drawer_loi_moi_style.js"></script>
+<script src="js/08e_render_drawer.js"></script>
+<script src="js/08_binh_luan.js"></script>
+<script src="js/09a_render_goc.js"></script>
+<script src="js/09b_man_hinh_auth.js"></script>
+<script src="js/09c_man_hinh_chinh.js"></script>
+<script src="js/09d_render_task.js"></script>
+<script src="js/09e_render_bai_binh_luan.js"></script>
+<script src="js/09_render_giao_dien.js"></script>
+<script src="js/10_khoi_dong.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+/*
+  File gom style chính.
+  Tách CSS theo khu vực giao diện để dễ bảo trì, giữ nguyên class/id cũ.
+*/
+@import url('./css/01_bien_va_reset.css');
+@import url('./css/02_bo_cuc_sidebar.css');
+@import url('./css/03_thanh_top_va_bai_viet.css');
+@import url('./css/04_form_modal_editor.css');
+@import url('./css/05_task_binh_luan_thong_ke.css');
+@import url('./css/06_drawer_toast_menu.css');
+@import url('./css/07_xac_thuc_responsive.css');
+@import url('./css/08_task_va_popup.css');
+@import url('./css/09_tinh_chinh_form_task.css');
+@import url('./css/10_tinh_chinh_cuoi.css');

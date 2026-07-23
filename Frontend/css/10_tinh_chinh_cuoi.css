@@ -1,0 +1,496 @@
+/* ══════════════════════════════════════════
+   STATISTICS: DONUT CHART
+══════════════════════════════════════════ */
+.tk-summary-line {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.tk-summary-minimal {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+.tk-summary-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 52px;
+  padding: 11px 12px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.tk-summary-pill b { font-size: 21px; color: var(--accent); line-height: 1; }
+.tk-summary-pill span { color: var(--text-2); font-size: 12px; font-weight: 700; text-align: right; }
+.tk-warn-pill { background: var(--surface-2); border-color: var(--border); }
+.tk-warn-pill b { color: var(--task-danger); }
+
+.tk-donut-card {
+  display: grid;
+  grid-template-columns: 132px minmax(0, 1fr);
+  gap: 16px;
+  align-items: center;
+  padding: 14px;
+  margin-bottom: 12px;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--surface);
+}
+.tk-donut-wrap,
+.tk-donut { width: 126px; height: 126px; }
+.tk-donut-wrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  background: transparent;
+}
+.tk-donut { filter: drop-shadow(0 8px 20px rgba(18,63,115,.08)); }
+.tk-donut-slice { transition: stroke-width .16s ease, opacity .16s ease; cursor: help; }
+.tk-donut-slice:hover { stroke-width: 8.5; opacity: .9; }
+.tk-donut-center { display: none; }
+.tk-section-title-compact { margin: 0 0 10px 0; }
+.tk-donut-legend {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 7px;
+}
+.tk-donut-legend-item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 9px;
+  min-height: 34px;
+  border-radius: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-size: 13px;
+}
+.tk-donut-legend-item span { width: 10px; height: 10px; border-radius: 999px; }
+.tk-donut-legend-item b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 750; }
+.tk-donut-legend-item em { font-style: normal; color: var(--accent); font-weight: 800; }
+
+
+.tk-formula-toggle {
+  margin: 0 0 12px;
+  border: 1px dashed var(--border);
+  border-radius: 14px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.tk-formula-toggle summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 8px 11px;
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 750;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tk-formula-toggle summary::-webkit-details-marker { display: none; }
+.tk-formula-toggle summary::after { content: '⌄'; font-size: 14px; transition: transform .16s ease; }
+.tk-formula-toggle[open] summary::after { transform: rotate(180deg); }
+.tk-formula-toggle div {
+  padding: 0 11px 10px;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.45;
+}
+.tk-member-detail-lines {
+  display: grid;
+  gap: 3px;
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.35;
+}
+.tk-member-detail-lines b {
+  color: var(--text);
+  font-weight: 800;
+}
+.tk-no-contribution { color: var(--text-2); font-style: italic; }
+
+/* Detail toggle */
+.tk-detail-toggle {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.tk-detail-toggle summary {
+  cursor: pointer;
+  list-style: none;
+  padding: 12px 14px;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.tk-detail-toggle summary::-webkit-details-marker { display: none; }
+.tk-detail-toggle summary::after { content: '⌄'; font-size: 15px; line-height: 1; transition: transform .16s ease; }
+.tk-detail-toggle[open] summary::after { transform: rotate(180deg); }
+
+.tk-mini-list { display: grid; gap: 8px; padding: 0 12px 12px; }
+.tk-mini-member {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(180px, 1.2fr);
+  gap: 12px;
+  align-items: center;
+  padding: 8px 9px;
+  border-radius: 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.tk-mini-progress { min-width: 0; }
+.tk-mini-progress-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 7px;
+}
+.tk-mini-progress-top b { color: var(--accent); font-size: 12.5px; white-space: nowrap; }
+.tk-mini-progress-top span { color: var(--text-2); font-size: 11.5px; font-weight: 650; line-height: 1.35; white-space: normal; }
+.tk-progress-bar { height: 7px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+.tk-progress-bar i { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+
+/* ══════════════════════════════════════════
+   DRAWER TABS
+══════════════════════════════════════════ */
+.drawer-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 14px 0 10px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface-2);
+}
+.drawer-tabs button {
+  border: 0;
+  background: transparent;
+  color: var(--text-2);
+  border-radius: 12px;
+  height: 36px;
+  font-weight: 750;
+  font-size: 12.5px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.drawer-tabs button span {
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--accent-bg);
+  color: var(--accent);
+  font-size: 11px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.drawer-tabs button.active {
+  background: var(--surface);
+  color: var(--accent-2);
+  box-shadow: 0 5px 16px rgba(18,63,115,.08);
+}
+.drawer-tabs button.active span { background: var(--accent); color: #fff; }
+
+/* ══════════════════════════════════════════
+   TASK STATUS STACK
+══════════════════════════════════════════ */
+.task-status-stack { gap: 10px; }
+/* task-status-item recipient actions defined in 09_tinh_chinh_form_task.css */
+
+/* ══════════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════════ */
+@media (max-width: 760px) {
+  .tk-summary-line { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tk-summary-minimal { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tk-donut-card { grid-template-columns: 1fr; justify-items: center; }
+  .tk-donut-info { width: 100%; }
+  .tk-donut-legend { grid-template-columns: 1fr; }
+  .tk-mini-member { grid-template-columns: 1fr; }
+  .tk-mini-progress-top { align-items: flex-start; flex-direction: column; gap: 3px; }
+}
+@media (max-width: 640px) {
+  .drawer-tabs button { font-size: 12.5px; }
+}
+
+/* Thống kê đóng góp: chi tiết thành viên dạng đóng/mở */
+.tk-member-accordion {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+  overflow: hidden;
+}
+.tk-member-accordion + .tk-member-accordion { margin-top: 8px; }
+.tk-member-accordion summary {
+  cursor: pointer;
+  list-style: none;
+  display: grid;
+  grid-template-columns: minmax(160px, .9fr) minmax(220px, 1.4fr) 18px;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+}
+.tk-member-accordion summary::-webkit-details-marker { display: none; }
+.tk-member-accordion summary::after {
+  content: '⌄';
+  color: var(--text-2);
+  font-weight: 900;
+  transition: transform .16s ease;
+}
+.tk-member-accordion[open] summary::after { transform: rotate(180deg); }
+.tk-member-summary-main { min-width: 0; }
+.tk-member-summary-main .tk-mini-progress-top {
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 7px;
+}
+.tk-member-summary-main .tk-mini-progress-top span {
+  color: var(--text-2);
+  font-size: 11.5px;
+  font-weight: 650;
+  line-height: 1.35;
+  min-width: 0;
+}
+.tk-member-detail-body {
+  border-top: 1px solid var(--border);
+  padding: 10px 12px 12px;
+  display: grid;
+  gap: 10px;
+  background: var(--surface-2);
+}
+.tk-detail-group {
+  display: grid;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+}
+.tk-detail-group-title {
+  font-size: 12.5px;
+  color: var(--accent);
+  font-weight: 850;
+  margin-bottom: 2px;
+}
+.tk-detail-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px 62px;
+  align-items: center;
+  gap: 10px;
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 650;
+}
+.tk-detail-row span {
+  min-width: 0;
+}
+.tk-detail-row b,
+.tk-detail-row em {
+  color: var(--text);
+  font-size: 12px;
+  font-style: normal;
+  text-align: right;
+  white-space: nowrap;
+}
+.tk-detail-row b {
+  color: var(--accent);
+  font-weight: 850;
+}
+.tk-detail-empty {
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 650;
+  font-style: italic;
+}
+.tk-detail-total,
+.tk-detail-note {
+  color: var(--text-2);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.tk-detail-total {
+  color: var(--text);
+  font-weight: 850;
+  padding: 2px 1px 0;
+}
+.tk-detail-note {
+  color: #9A5B00;
+}
+
+@media (max-width: 760px) {
+  .tk-member-accordion summary {
+    grid-template-columns: 1fr 18px;
+  }
+  .tk-member-summary-main {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Đồng bộ badge trạng thái task: cùng kích thước, bo góc, màu cảnh báo dịu hơn */
+.task-badge,
+.task-badge-sm,
+.task-ca-nhan-approved-label {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  min-height: 28px !important;
+  padding: 0 11px !important;
+  border-radius: 999px !important;
+  border-width: 1px !important;
+  border-style: solid !important;
+  font-size: 12px !important;
+  font-weight: 750 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+}
+
+.task-ca-nhan-approved-label,
+.task-badge[style*="#3F68A8"],
+.task-badge-sm[style*="#3F68A8"],
+.task-badge[style*="#4F6F9F"],
+.task-badge-sm[style*="#4F6F9F"] {
+  color: #1d4ed8 !important;
+  background: #eff6ff !important;
+  border-color: #bfdbfe !important;
+}
+
+.task-badge[style*="#53627D"],
+.task-badge-sm[style*="#53627D"],
+.task-badge[style*="#6B7280"],
+.task-badge-sm[style*="#6B7280"] {
+  color: #475569 !important;
+  background: #f8fafc !important;
+  border-color: #cbd5e1 !important;
+}
+
+.task-badge[style*="#9A5B00"],
+.task-badge-sm[style*="#9A5B00"] {
+  color: #92400e !important;
+  background: #fffbeb !important;
+  border-color: #fde68a !important;
+}
+
+.task-badge[style*="#dc3f3f"],
+.task-badge-sm[style*="#dc3f3f"],
+.task-badge[style*="220, 63, 63"],
+.task-badge-sm[style*="220, 63, 63"] {
+  color: #991b1b !important;
+  background: #fff1f2 !important;
+  border-color: #fecaca !important;
+}
+
+/* UI tweak: dong bo kich thuoc va mau badge trang thai task */
+.task-badge,
+.task-badge-sm,
+.task-ca-nhan-approved-label {
+  min-width: 92px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding: 0 14px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: 0 !important;
+  white-space: nowrap !important;
+  background: #f8fbff !important;
+  border: 1px solid #bfdbfe !important;
+  color: #174a8b !important;
+}
+
+.task-badge[style*="#3F68A8"],
+.task-badge-sm[style*="#3F68A8"],
+.task-badge[style*="#4F6F9F"],
+.task-badge-sm[style*="#4F6F9F"],
+.task-ca-nhan-approved-label {
+  background: #f8fbff !important;
+  border-color: #bfdbfe !important;
+  color: #174a8b !important;
+}
+
+.task-badge[style*="#53627D"],
+.task-badge-sm[style*="#53627D"],
+.task-badge[style*="#6B7280"],
+.task-badge-sm[style*="#6B7280"] {
+  background: #f8fbff !important;
+  border-color: #d7e7fb !important;
+  color: #334155 !important;
+}
+
+.task-badge[style*="#9A5B00"],
+.task-badge-sm[style*="#9A5B00"] {
+  background: #fff7ed !important;
+  border-color: #fed7aa !important;
+  color: #9a3412 !important;
+}
+
+.task-badge[style*="#dc3f3f"],
+.task-badge-sm[style*="#dc3f3f"],
+.task-badge[style*="220, 63, 63"],
+.task-badge-sm[style*="220, 63, 63"] {
+  background: #fff7f7 !important;
+  border-color: #fecaca !important;
+  color: #991b1b !important;
+}
+
+.task-status-time span[style*="--task-danger"],
+.task-ca-nhan-deadline-time span[style*="--task-danger"],
+.deadline-left span[style*="--task-danger"] {
+  color: #991b1b !important;
+  font-weight: 700 !important;
+}
+
+/* Final small tweak: giảm kích thước badge trạng thái task cho gọn hơn */
+.task-badge,
+.task-badge-sm,
+.task-ca-nhan-approved-label {
+  min-width: 78px !important;
+  width: auto !important;
+  height: 28px !important;
+  min-height: 28px !important;
+  padding: 0 10px !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+}
+
+.task-badge[style*="#dc3f3f"],
+.task-badge-sm[style*="#dc3f3f"],
+.task-badge[style*="220, 63, 63"],
+.task-badge-sm[style*="220, 63, 63"] {
+  color: #991b1b !important;
+  background: #fff7f7 !important;
+  border-color: #fecaca !important;
+}
+
+.task-status-time span[style*="--task-danger"],
+.task-ca-nhan-deadline-time span[style*="--task-danger"],
+.deadline-left span[style*="--task-danger"],
+.task-ca-nhan-deadline-time span,
+.task-status-time span {
+  font-size: 12px !important;
+}
